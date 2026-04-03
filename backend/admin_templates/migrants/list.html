@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Мигранты - MigrControl Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-person-badge"></i> Мигранты</h2>
+    <a href="/migrants/create" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Создать мигранта
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>ФИО</th>
+                    <th>Гражданство</th>
+                    <th>Паспорт</th>
+                    <th>Статус</th>
+                    <th>Город</th>
+                    <th>Координаты</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for migrant in migrants %}
+                <tr>
+                    <td>{{ migrant.id }}</td>
+                    <td>{{ migrant.full_name }}</td>
+                    <td>{{ migrant.nationality }}</td>
+                    <td>{{ migrant.passport_number }}</td>
+                    <td>
+                        {% if migrant.status == 'active' %}
+                            <span class="badge bg-success">Активен</span>
+                        {% elif migrant.status == 'departed' %}
+                            <span class="badge bg-primary">Покинул</span>
+                        {% elif migrant.status == 'overstayed' %}
+                            <span class="badge bg-danger">Просрочил</span>
+                        {% elif migrant.status == 'detained' %}
+                            <span class="badge bg-warning">Задержан</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ migrant.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ migrant.city or '-' }}</td>
+                    <td>
+                        {% if migrant.latitude and migrant.longitude %}
+                            <span class="badge bg-info">{{ migrant.latitude }}, {{ migrant.longitude }}</span>
+                        {% else %}
+                            <span class="badge bg-warning">Нет координат</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="/migrants/{{ migrant.id }}/edit" class="btn btn-sm btn-warning me-1">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <form method="POST" action="/migrants/{{ migrant.id }}/delete" style="display:inline" onsubmit="return confirm('Удалить мигранта?')">
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - MigrControl Admin{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📊 Панель управления</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3 class="text-primary">{{ users_count }}</h3>
+            <p><i class="bi bi-people"></i> Пользователей</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3 class="text-success">{{ migrants_count }}</h3>
+            <p><i class="bi bi-person-badge"></i> Мигрантов</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3 class="text-info">{{ reports_count }}</h3>
+            <p><i class="bi bi-clipboard-check"></i> Отчётов</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h3 class="text-warning">{{ unread_notifications }}</h3>
+            <p><i class="bi bi-bell"></i> Непрочитанных</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>🚀 Быстрый доступ</h5>
+            </div>
+            <div class="card-body">
+                <a href="/migrants" class="btn btn-primary me-2">
+                    <i class="bi bi-person-badge"></i> Управление мигрантами
+                </a>
+                <a href="/users" class="btn btn-success me-2">
+                    <i class="bi bi-people"></i> Пользователи
+                </a>
+                <a href="/reports" class="btn btn-info me-2">
+                    <i class="bi bi-clipboard-check"></i> Отчёты
+                </a>
+                <a href="/notifications" class="btn btn-warning">
+                    <i class="bi bi-bell"></i> Уведомления
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

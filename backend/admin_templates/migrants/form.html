@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Редактировать' if action == 'edit' else 'Создать' }} мигранта{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-person-badge"></i> {{ 'Редактировать' if action == 'edit' else 'Создать' }} мигранта</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ '/migrants/' ~ migrant.id ~ '/edit' if action == 'edit' else '/migrants/create' }}">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">ФИО *</label>
+                    <input type="text" name="full_name" class="form-control" value="{{ migrant.full_name if migrant else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Гражданство *</label>
+                    <input type="text" name="nationality" class="form-control" value="{{ migrant.nationality if migrant else '' }}" required>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Паспорт *</label>
+                    <input type="text" name="passport_number" class="form-control" value="{{ migrant.passport_number if migrant else '' }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Статус *</label>
+                    <select name="status" class="form-select" required>
+                        <option value="active" {% if migrant and migrant.status == 'active' %}selected{% endif %}>Активен</option>
+                        <option value="departed" {% if migrant and migrant.status == 'departed' %}selected{% endif %}>Покинул</option>
+                        <option value="overstayed" {% if migrant and migrant.status == 'overstayed' %}selected{% endif %}>Просрочил</option>
+                        <option value="detained" {% if migrant and migrant.status == 'detained' %}selected{% endif %}>Задержан</option>
+                        <option value="other" {% if migrant and migrant.status == 'other' %}selected{% endif %}>Другое</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Адрес</label>
+                    <input type="text" name="address" class="form-control" value="{{ migrant.address if migrant else '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Город</label>
+                    <input type="text" name="city" class="form-control" value="{{ migrant.city if migrant else '' }}">
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Регион</label>
+                    <input type="text" name="region" class="form-control" value="{{ migrant.region if migrant else '' }}">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Телефон</label>
+                    <input type="text" name="phone" class="form-control" value="{{ migrant.phone if migrant else '' }}">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Широта (для карты)</label>
+                    <input type="number" step="0.000001" name="latitude" class="form-control" value="{{ migrant.latitude if migrant else '' }}" placeholder="43.2220">
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Долгота (для карты)</label>
+                    <input type="number" step="0.000001" name="longitude" class="form-control" value="{{ migrant.longitude if migrant else '' }}" placeholder="76.8512">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Истекает виза</label>
+                    <input type="date" name="visa_expiry_date" class="form-control" value="{{ migrant.visa_expiry_date.strftime('%Y-%m-%d') if migrant and migrant.visa_expiry_date else '' }}">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Дедлайн выезда</label>
+                    <input type="date" name="departure_deadline" class="form-control" value="{{ migrant.departure_deadline.strftime('%Y-%m-%d') if migrant and migrant.departure_deadline else '' }}">
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> Сохранить
+                </button>
+                <a href="/migrants" class="btn btn-secondary">
+                    <i class="bi bi-x-lg"></i> Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <h5><i class="bi bi-geo-alt"></i> Для отображения на карте:</h5>
+    <p>Введите координаты широты и долготы. Например, для Алматы: <strong>43.2220, 76.8512</strong></p>
+</div>
+{% endblock %}

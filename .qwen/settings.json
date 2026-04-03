@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir *)",
+      "Bash(flutter *)",
+      "Bash(python *)",
+      "Bash(netstat *)",
+      "Bash(findstr *)",
+      "Bash(pip install *)",
+      "Bash(select-object *)",
+      "Bash(remove-item *)",
+      "Bash(rmdir *)",
+      "Bash(taskkill *)",
+      "Bash(cd *)",
+      "Bash(refreshenv)",
+      "Bash(notepad *)",
+      "Bash(powershell *)",
+      "Bash(dir *)"
+    ]
+  },
+  "$version": 3
+}

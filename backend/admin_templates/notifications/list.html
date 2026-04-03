@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Уведомления - MigrControl Admin{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-bell"></i> Уведомления</h2>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Заголовок</th>
+                    <th>Приоритет</th>
+                    <th>Тип</th>
+                    <th>Прочитано</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for notification in notifications %}
+                <tr>
+                    <td>{{ notification.id }}</td>
+                    <td>
+                        <strong>{{ notification.title }}</strong>
+                        <br><small class="text-muted">{{ notification.message[:100] }}...</small>
+                    </td>
+                    <td>
+                        {% if notification.priority == 'high' %}
+                            <span class="badge bg-danger">Высокий</span>
+                        {% elif notification.priority == 'medium' %}
+                            <span class="badge bg-warning">Средний</span>
+                        {% else %}
+                            <span class="badge bg-info">Низкий</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ notification.type }}</td>
+                    <td>
+                        {% if notification.is_read %}
+                            <span class="badge bg-success">Да</span>
+                        {% else %}
+                            <span class="badge bg-warning">Нет</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ notification.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

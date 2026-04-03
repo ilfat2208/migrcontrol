@@ -1,0 +1,75 @@
+name: migrcontrol
+description: Мобильное приложение для участковых полицейских МВД РК с интеграцией миграционной базы
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # HTTP и API
+  dio: ^5.4.0
+  http: ^1.1.0
+  http_parser: ^4.0.2
+  
+  # State Management
+  flutter_riverpod: ^2.4.9
+  riverpod_annotation: ^2.3.3
+  
+  # Навигация
+  go_router: ^13.0.0
+  
+  # Локальное хранилище
+  shared_preferences: ^2.2.2
+  flutter_secure_storage: ^9.0.0
+  
+  # Работа с изображениями
+  image_picker: ^1.0.5
+  cached_network_image: ^3.3.1
+  
+  # Карты
+  flutter_map: ^6.1.0
+  latlong2: ^0.9.0
+  webview_flutter: ^4.4.2
+  
+  # Уведомления (локальные)
+  flutter_local_notifications: ^17.2.0
+  
+  # UI компоненты
+  cupertino_icons: ^1.0.6
+  flutter_svg: ^2.0.9
+  shimmer: ^3.0.0
+  pull_to_refresh: ^2.0.0
+  
+  # Утилиты
+  intl: ^0.20.2
+  uuid: ^4.2.2
+  permission_handler: ^11.1.0
+  geolocator: ^10.1.0
+  url_launcher: ^6.2.2
+  speech_to_text: ^7.3.0
+  flutter_tts: ^3.8.5
+  
+  # Переводы
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  riverpod_generator: ^2.3.9
+  build_runner: ^2.4.8
+  json_serializable: ^6.7.1
+  json_annotation: ^4.8.1
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/translations/
