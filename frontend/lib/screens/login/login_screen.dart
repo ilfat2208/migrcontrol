@@ -68,28 +68,47 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // Логотип
-                  Icon(
-                    Icons.security,
-                    size: 80,
-                    color: Theme.of(context).primaryColor,
+                  // Герб Казахстана
+                  ClipOval(
+                    child: Image.network(
+                      'https://www.parlam.kz/Content/Themes/newparlam/images/gerb.png',
+                      width: 120,
+                      height: 120,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColor.withOpacity(0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.shield,
+                            size: 80,
+                            color: Theme.of(context).primaryColor,
+                          ),
+                        );
+                      },
+                    ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Название приложения
                   const Text(
-                    'MigrControl',
+                    'Миграционный Контроль',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 32,
+                      fontSize: 28,
                       fontWeight: FontWeight.bold,
+                      height: 1.2,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  
+
                   // Подзаголовок
                   Text(
-                    'МВД РК - Миграционный контроль',
+                    'МВД Республики Казахстан',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,

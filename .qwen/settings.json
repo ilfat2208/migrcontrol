@@ -15,7 +15,8 @@
       "Bash(refreshenv)",
       "Bash(notepad *)",
       "Bash(powershell *)",
-      "Bash(dir *)"
+      "Bash(dir *)",
+      "WebFetch(migrcontrol-production-61ff.up.railway.app)"
     ]
   },
   "$version": 3

@@ -7,8 +7,7 @@ import 'package:http_parser/http_parser.dart' show MediaType;
 
 /// Сервис для работы с API
 class ApiService {
-  // static const String _baseUrl = 'http://localhost:8000/api';
-  static const String _baseUrl = 'https://migrcontrol-api.onrender.com/api';
+  static const String _baseUrl = 'https://migrcontrol-production-61ff.up.railway.app/api';
   static const String _storageKey = 'auth_token';
   
   static SharedPreferences? _prefs;
