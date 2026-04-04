@@ -168,12 +168,12 @@ class MigrantResponse(MigrantBase):
 
 class MigrantShort(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    
+
     id: int
     full_name: str
     nationality: str
     passport_number: str
-    departure_deadline: date
+    departure_deadline: Optional[date] = None
     status: MigrantStatusEnum
     address: Optional[str] = None
     latitude: Optional[float] = None
@@ -212,7 +212,7 @@ class NotificationShort(BaseModel):
     title: str
     message: str
     priority: NotificationPriorityEnum
-    is_read: bool
+    is_read: Optional[bool] = False
     created_at: datetime
 
 
